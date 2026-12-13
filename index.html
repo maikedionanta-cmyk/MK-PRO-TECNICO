@@ -507,6 +507,118 @@ button:active{filter:brightness(1.25)}
 .mk-upd-status{border-radius:0!important}
 </style>
 
+
+<style id="mk-cyber-selects">
+/* MK PRO TÉCNICO — seletor Cyber Neon universal */
+.mk-select-shell{position:relative;display:block;min-width:0;max-width:100%;vertical-align:middle}
+.mk-select-trigger{
+ width:100%;min-width:0;min-height:43px;display:flex;align-items:center;justify-content:space-between;gap:9px;
+ padding:10px 12px;text-align:left;color:#eaf6ff;background:linear-gradient(110deg,#0b1530,#080d20);
+ border:1px solid #087e99;border-radius:4px;font:600 13px "Rajdhani",sans-serif;letter-spacing:.35px;
+ box-shadow:inset 0 0 15px #00d9ff0b,0 0 10px #00dfff0c;cursor:pointer;box-sizing:border-box;
+}
+.mk-select-trigger:focus-visible{outline:2px solid #00f0ff;outline-offset:2px}
+.mk-select-trigger .mk-select-value{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.mk-select-trigger .mk-select-arrow{flex:0 0 auto;color:#00e5ff;font-size:17px;transition:transform .18s}
+.mk-select-shell.mk-open .mk-select-arrow{transform:rotate(180deg)}
+.mk-select-native-hidden{
+ position:absolute!important;width:1px!important;height:1px!important;min-width:0!important;
+ opacity:0!important;pointer-events:none!important;clip:rect(0 0 0 0)!important;
+ clip-path:inset(50%)!important;overflow:hidden!important;left:0!important;bottom:0!important;
+}
+.mk-select-menu{
+ position:fixed;display:none;z-index:2147483000;min-width:150px;max-width:calc(100vw - 24px);
+ max-height:min(42vh,340px);overflow-y:auto;overflow-x:hidden;overscroll-behavior:contain;touch-action:pan-y;
+ padding:5px;background:linear-gradient(155deg,#101a35,#070d1d);
+ border:1px solid #00cce8;border-radius:5px;box-shadow:0 14px 34px #000c,0 0 20px #00dfff22;
+ -webkit-overflow-scrolling:touch;touch-action:pan-y;
+}
+.mk-select-menu.mk-visible{display:block;animation:mkSelectIn .13s ease-out}
+@keyframes mkSelectIn{from{opacity:0;transform:translateY(-4px)}to{opacity:1;transform:translateY(0)}}
+.mk-select-option{
+ width:100%;min-height:40px;display:flex;align-items:center;justify-content:space-between;gap:9px;
+ padding:9px 10px;border:1px solid transparent;border-bottom-color:#1b3150;border-radius:3px;
+ background:transparent;color:#b9cbe2;text-align:left;font:600 12px "Rajdhani",sans-serif;line-height:1.35;
+}
+.mk-select-option:last-child{border-bottom-color:transparent}
+.mk-select-option:active{background:#10294a}
+.mk-select-option[aria-selected="true"]{
+ color:#eaffff;background:linear-gradient(90deg,#063b51,#111b3b);border-color:#00dfff66;
+ box-shadow:inset 3px 0 #00e5ff,0 0 12px #00dfff12;
+}
+.mk-select-option .mk-select-check{color:#00f0ff;opacity:0;font-size:15px}
+.mk-select-option[aria-selected="true"] .mk-select-check{opacity:1}
+@media(max-width:560px){
+ .mk-select-trigger{min-height:44px;padding:10px;font-size:12px}
+ .mk-select-option{min-height:46px;font-size:13px;padding:10px}
+}
+</style>
+
+
+<style id="mk-cyber-selects-global-fix">
+/* Ajustes globais de compatibilidade e rolagem */
+.mk-select-shell{width:100%;max-width:100%;min-width:0}
+.mk-select-menu{overscroll-behavior-y:contain;touch-action:pan-y!important;-webkit-overflow-scrolling:touch}
+.mk-select-option{white-space:normal;overflow-wrap:anywhere}
+select.mk-select-native-hidden{display:block!important}
+.workspace,.os-screen,.service-screen,.gestao-screen,.folgas-screen,.creare-screen,.ai-screen{overscroll-behavior-y:contain}
+@media(max-width:560px){
+ .mk-select-menu{max-height:44vh!important}
+ .mk-select-option{min-height:48px}
+}
+</style>
+
+
+<style id="mk-folgas-calendar-animation">
+/* MK PRO TÉCNICO 1.3.0 — animações do calendário de escala */
+#folgasCalendar{transform-origin:center top}
+#folgasCalendar.mk-calendar-enter{animation:mkCalendarEnter .34s cubic-bezier(.2,.75,.25,1) both}
+@keyframes mkCalendarEnter{
+  from{opacity:.35;transform:translateY(9px) scale(.985);filter:blur(2px)}
+  to{opacity:1;transform:translateY(0) scale(1);filter:blur(0)}
+}
+#folgasCalendar .folgas-day:not(.empty){
+  position:relative;overflow:hidden;
+  animation:mkCalendarDayIn .38s cubic-bezier(.2,.75,.25,1) both;
+  animation-delay:calc(min(var(--day-index,0),31) * 13ms);
+  transition:transform .18s ease,border-color .18s ease,box-shadow .18s ease,filter .18s ease;
+}
+@keyframes mkCalendarDayIn{
+  from{opacity:0;transform:translateY(8px) scale(.94)}
+  to{opacity:1;transform:translateY(0) scale(1)}
+}
+#folgasCalendar .folgas-day:not(.empty)::after{
+  content:"";position:absolute;inset:0;pointer-events:none;
+  background:linear-gradient(115deg,transparent 20%,#ffffff12 48%,transparent 72%);
+  transform:translateX(-140%);animation:mkCalendarShine .85s ease-out both;
+  animation-delay:calc(min(var(--day-index,0),31) * 13ms + 180ms);
+}
+@keyframes mkCalendarShine{to{transform:translateX(140%)}}
+#folgasCalendar .folgas-day.workday{box-shadow:inset 0 0 14px #00aaff10}
+#folgasCalendar .folgas-day.offday{box-shadow:inset 0 0 15px #00f0a51c,0 0 8px #00f0a512}
+#folgasCalendar .folgas-day.today{
+  animation:mkCalendarTodayPulse 2.2s ease-in-out infinite;
+  border-color:#ffd36b;
+}
+@keyframes mkCalendarTodayPulse{
+  0%,100%{box-shadow:0 0 0 1px #ffd36b55,0 0 7px #ffd36b22}
+  50%{box-shadow:0 0 0 2px #ffd36b99,0 0 17px #ffd36b66}
+}
+@media(hover:hover){
+  #folgasCalendar .folgas-day:not(.empty):hover{
+    transform:translateY(-3px) scale(1.035);z-index:2;
+    border-color:#00e5ff;filter:brightness(1.18);
+    box-shadow:0 5px 16px #00dfff25;
+  }
+}
+@media(prefers-reduced-motion:reduce){
+  #folgasCalendar.mk-calendar-enter,#folgasCalendar .folgas-day:not(.empty),
+  #folgasCalendar .folgas-day.today,#folgasCalendar .folgas-day:not(.empty)::after{
+    animation:none!important;transition:none!important;
+  }
+}
+</style>
+
 </head>
 <body>
 <div class="app-shell">
@@ -701,7 +813,7 @@ button:active{filter:brightness(1.25)}
     <div class="folgas-card">
      <div class="folgas-section-title">CONFIGURAÇÃO DA SUA ESCALA</div>
      <div class="folgas-fields">
-      <div><label for="folgasScale">TIPO DE ESCALA</label><select id="folgasScale"><option value="6x1">6x1 — 6 DIAS DE TRABALHO / 1 DE FOLGA</option><option value="5x1">5x1 — 5 DIAS DE TRABALHO / 1 DE FOLGA</option><option value="5x2">5x2 — 5 DIAS DE TRABALHO / 2 DE FOLGA</option></select></div>
+      <div><label for="folgasScale">TIPO DE ESCALA</label><select id="folgasScale"><option value="6x1">6x1 — 6 DIAS DE TRABALHO / 1 DE FOLGA</option><option value="6x2">6x2 — 6 DIAS DE TRABALHO / 2 DE FOLGA</option><option value="5x1">5x1 — 5 DIAS DE TRABALHO / 1 DE FOLGA</option><option value="5x2">5x2 — 5 DIAS DE TRABALHO / 2 DE FOLGA</option></select></div>
       <div><label for="folgasStart">PRIMEIRO DIA DE TRABALHO</label><input id="folgasStart" type="date"></div>
      </div>
      <div class="folgas-actions"><button type="button" class="folgas-primary" onclick="mkFolgasSave()">SALVAR MINHA ESCALA</button><button type="button" onclick="mkFolgasTodayStart()">USAR HOJE COMO INÍCIO</button></div>
@@ -1652,13 +1764,13 @@ mkRestoreSession();
  window.mkFolgasTodayStart=function(){$("folgasStart").value=iso(new Date());};
  window.mkFolgasMove=function(delta){folgasMonth=new Date(folgasMonth.getFullYear(),folgasMonth.getMonth()+delta,1);mkFolgasRender();};
  window.mkFolgasRender=function(){
-  const grid=$("folgasCalendar");if(!grid)return;const data=saved();
+  const grid=$("folgasCalendar");if(!grid)return;const data=saved();grid.classList.remove("mk-calendar-enter");void grid.offsetWidth;grid.classList.add("mk-calendar-enter");
   $("folgasMonthTitle").textContent=folgasMonth.toLocaleDateString("pt-BR",{month:"long",year:"numeric"}).toUpperCase();grid.innerHTML="";
   const first=new Date(folgasMonth.getFullYear(),folgasMonth.getMonth(),1),offset=first.getDay(),total=new Date(folgasMonth.getFullYear(),folgasMonth.getMonth()+1,0).getDate();
   for(let i=0;i<offset;i++){const blank=document.createElement("div");blank.className="folgas-day empty";grid.appendChild(blank);}
-  const start=data?parseISO(data.start):null,[work,off]=data?(data.scale==="5x2"?[5,2]:data.scale==="5x1"?[5,1]:[6,1]):[0,0],today=iso(new Date());
+  const start=data?parseISO(data.start):null,[work,off]=data?(data.scale==="6x2"?[6,2]:data.scale==="5x2"?[5,2]:data.scale==="5x1"?[5,1]:[6,1]):[0,0],today=iso(new Date());
   for(let day=1;day<=total;day++){
-   const date=new Date(folgasMonth.getFullYear(),folgasMonth.getMonth(),day),dateISO=iso(date),el=document.createElement("div");el.className="folgas-day";if(dateISO===today)el.classList.add("today");
+   const date=new Date(folgasMonth.getFullYear(),folgasMonth.getMonth(),day),dateISO=iso(date),el=document.createElement("div");el.className="folgas-day";el.style.setProperty("--day-index",String(day));if(dateISO===today)el.classList.add("today");
    let status="—";if(data&&start){const offDay=isOff(date,start,work,off);if(offDay===true){el.classList.add("offday");status="FOLGA";}else if(offDay===false){el.classList.add("workday");status="TRABALHO";}}
    const number=document.createElement("span");number.textContent=day;const small=document.createElement("small");small.textContent=status;el.append(number,small);grid.appendChild(el);
   }
@@ -2144,5 +2256,126 @@ window.mkCamStop=function(){
 };
 })();
 </script>
+
+<script id="mk-cyber-scale-menu">
+(function(){
+ 'use strict';
+ const MENU_ID='mkUniversalSelectMenu';
+ let active=null, menu=null, observers=new WeakMap(), installedDocs=new WeakSet();
+ function ensureMenu(doc){
+  if(menu && menu.ownerDocument===doc) return menu;
+  menu=doc.createElement('div');menu.id=MENU_ID;menu.className='mk-select-menu';
+  menu.setAttribute('role','listbox');doc.body.appendChild(menu);return menu;
+ }
+ function close(){
+  if(menu){menu.classList.remove('mk-visible');menu.innerHTML='';}
+  if(active){active.shell.classList.remove('mk-open');active.button.setAttribute('aria-expanded','false');}
+  active=null;
+ }
+ function place(){
+  if(!active||!menu)return;
+  const r=active.button.getBoundingClientRect(),doc=active.select.ownerDocument,win=doc.defaultView;
+  const pad=12,gap=6,maxH=Math.min(win.innerHeight*.44,360);
+  menu.style.maxHeight=maxH+'px';
+  const width=Math.min(Math.max(r.width,180),win.innerWidth-pad*2);
+  menu.style.width=width+'px';
+  menu.style.left=Math.max(pad,Math.min(r.left,win.innerWidth-width-pad))+'px';
+  const height=Math.min(menu.scrollHeight||maxH,maxH);
+  let top=r.bottom+gap;
+  if(top+height>win.innerHeight-pad && r.top>height+gap)top=r.top-height-gap;
+  menu.style.top=Math.max(pad,Math.min(top,win.innerHeight-height-pad))+'px';
+ }
+ function refresh(item){
+  if(!item||!item.select||!item.value)return;
+  const sel=item.select,opt=sel.options[sel.selectedIndex];
+  item.value.textContent=opt?opt.textContent.trim():'Selecione uma opção';
+  item.value.title=item.value.textContent;
+  if(active===item)renderOptions(item);
+ }
+ function renderOptions(item){
+  const m=ensureMenu(item.select.ownerDocument),doc=item.select.ownerDocument;m.innerHTML='';
+  Array.from(item.select.options).forEach((option,index)=>{
+   const b=doc.createElement('button');b.type='button';b.className='mk-select-option';
+   b.setAttribute('role','option');b.setAttribute('aria-selected',String(option.value===item.select.value));
+   b.disabled=option.disabled;
+   const label=doc.createElement('span');label.textContent=option.textContent.trim();
+   const check=doc.createElement('span');check.className='mk-select-check';check.textContent='✓';
+   b.append(label,check);
+   b.addEventListener('click',()=>{
+    if(option.disabled)return;
+    item.select.selectedIndex=index;
+    item.select.dispatchEvent(new item.select.ownerDocument.defaultView.Event('input',{bubbles:true}));
+    item.select.dispatchEvent(new item.select.ownerDocument.defaultView.Event('change',{bubbles:true}));
+    refresh(item);close();item.button.focus({preventScroll:true});
+   });
+   m.appendChild(b);
+  });
+  place();
+ }
+ function open(item){
+  if(active===item){close();return;}
+  close();active=item;item.shell.classList.add('mk-open');item.button.setAttribute('aria-expanded','true');
+  renderOptions(item);ensureMenu(item.select.ownerDocument).classList.add('mk-visible');place();
+ }
+ function initSelect(sel){
+  if(!(sel instanceof sel.ownerDocument.defaultView.HTMLSelectElement)||sel.dataset.mkSelectReady==='1'||sel.multiple||sel.size>1)return;
+  sel.dataset.mkSelectReady='1';
+  const doc=sel.ownerDocument,win=doc.defaultView,rect=sel.getBoundingClientRect();
+  const shell=doc.createElement('div');shell.className='mk-select-shell';
+  const parent=sel.parentElement,parentWidth=parent?parent.getBoundingClientRect().width:rect.width;
+  shell.style.width=(rect.width>0&&parentWidth>0&&rect.width<parentWidth-3)?Math.max(70,rect.width)+'px':'100%';
+  shell.style.maxWidth='100%';
+  sel.parentNode.insertBefore(shell,sel);shell.appendChild(sel);
+  sel.classList.add('mk-select-native-hidden');sel.setAttribute('tabindex','-1');
+  const button=doc.createElement('button');button.type='button';button.className='mk-select-trigger';
+  button.setAttribute('aria-haspopup','listbox');button.setAttribute('aria-expanded','false');
+  const value=doc.createElement('span');value.className='mk-select-value';
+  const arrow=doc.createElement('span');arrow.className='mk-select-arrow';arrow.textContent='⌄';arrow.setAttribute('aria-hidden','true');
+  button.append(value,arrow);shell.insertBefore(button,sel);
+  const item={select:sel,shell,button,value};sel._mkCyberSelect=item;
+  button.addEventListener('click',()=>open(item));
+  sel.addEventListener('change',()=>refresh(item));sel.addEventListener('input',()=>refresh(item));
+  refresh(item);
+ }
+ function scan(root){
+  if(root.nodeType!==1&&root.nodeType!==9)return;
+  if(root.matches&&root.matches('select'))initSelect(root);
+  if(root.querySelectorAll)root.querySelectorAll('select').forEach(initSelect);
+  if(root.querySelectorAll)root.querySelectorAll('iframe').forEach(watchFrame);
+  if(root.matches&&root.matches('iframe'))watchFrame(root);
+ }
+ function watchFrame(frame){
+  const attach=()=>{
+   try{
+    const doc=frame.contentDocument;if(!doc||!doc.body)return;
+    installDocument(doc);
+   }catch(e){/* iframe externo ou protegido: não pode ser estilizado pelo documento pai */}
+  };
+  frame.addEventListener('load',attach);attach();
+ }
+ function installDocument(doc){
+  if(!doc||!doc.body||installedDocs.has(doc))return;installedDocs.add(doc);
+  if(doc!==document){
+   const st=doc.createElement('style');st.id='mk-cyber-selects-frame-style';
+   st.textContent='.mk-select-shell{position:relative;display:block;width:100%;min-width:0;max-width:100%;vertical-align:middle}.mk-select-trigger{width:100%;min-width:0;min-height:43px;display:flex;align-items:center;justify-content:space-between;gap:9px;padding:10px 12px;text-align:left;color:#eaf6ff;background:linear-gradient(110deg,#0b1530,#080d20);border:1px solid #087e99;border-radius:4px;font:600 13px Rajdhani,sans-serif;letter-spacing:.35px;box-shadow:inset 0 0 15px #00d9ff0b,0 0 10px #00dfff0c;box-sizing:border-box}.mk-select-value{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.mk-select-arrow{color:#00e5ff;font-size:17px}.mk-select-native-hidden{position:absolute!important;width:1px!important;height:1px!important;opacity:0!important;pointer-events:none!important;clip-path:inset(50%)!important;overflow:hidden!important}.mk-select-menu{position:fixed;display:none;z-index:2147483000;min-width:150px;max-width:calc(100vw - 24px);max-height:min(44vh,360px);overflow-y:auto;overflow-x:hidden;overscroll-behavior:contain;touch-action:pan-y;padding:5px;background:linear-gradient(155deg,#101a35,#070d1d);border:1px solid #00cce8;border-radius:5px;box-shadow:0 14px 34px #000c,0 0 20px #00dfff22;-webkit-overflow-scrolling:touch}.mk-select-menu.mk-visible{display:block}.mk-select-option{width:100%;min-height:46px;display:flex;align-items:center;justify-content:space-between;gap:9px;padding:10px;border:1px solid transparent;border-bottom-color:#1b3150;border-radius:3px;background:transparent;color:#b9cbe2;text-align:left;font:600 13px Rajdhani,sans-serif;line-height:1.35;white-space:normal}.mk-select-option[aria-selected=true]{color:#eaffff;background:linear-gradient(90deg,#063b51,#111b3b);border-color:#00dfff66;box-shadow:inset 3px 0 #00e5ff}.mk-select-check{color:#00f0ff;opacity:0}.mk-select-option[aria-selected=true] .mk-select-check{opacity:1}';
+   (doc.head||doc.documentElement).appendChild(st);
+  }
+  scan(doc);
+  const win=doc.defaultView;
+  const observer=new win.MutationObserver(records=>{
+   records.forEach(rec=>rec.addedNodes.forEach(node=>{if(node.nodeType===1)scan(node)}));
+  });
+  observer.observe(doc.body,{childList:true,subtree:true});observers.set(doc,observer);
+  doc.addEventListener('click',e=>{if(active&&active.select.ownerDocument===doc&&!active.shell.contains(e.target)&&!ensureMenu(doc).contains(e.target))close();});
+  doc.addEventListener('keydown',e=>{if(e.key==='Escape')close()});
+  win.addEventListener('scroll',()=>{if(active&&active.select.ownerDocument===doc)place()},{capture:true,passive:true});
+  win.addEventListener('resize',()=>{if(active&&active.select.ownerDocument===doc)place()},{passive:true});
+  win.addEventListener('orientationchange',()=>{if(active&&active.select.ownerDocument===doc)place()},{passive:true});
+ }
+ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',()=>installDocument(document),{once:true});
+ else installDocument(document);
+})();
+</script>
+
 </body>
 </html>
