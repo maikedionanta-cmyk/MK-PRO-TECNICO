@@ -215,7 +215,7 @@ h1,h2,h3,h4,h5,h6,
 .mk-check-item span{font-size:12px;font-weight:750;min-width:0;overflow-wrap:anywhere}
 .mk-check-item small{margin-left:auto;color:#72ccef;font-size:8px;font-weight:850;letter-spacing:.45px;white-space:nowrap}
 @media(max-width:520px){.mk-checklist{grid-template-columns:1fr}.mk-check-item{padding:11px 12px}}
-\n/* PAINEL EXCLUSIVO DE ORDEM DE SERVIÇO — TÉCNICOS */
+/* PAINEL EXCLUSIVO DE ORDEM DE SERVIÇO — TÉCNICOS */
 .service-screen{position:absolute;inset:0;display:none;overflow:auto;padding:clamp(16px,3vw,28px);background:radial-gradient(ellipse at 50% -15%,#174969 0%,#0b2336 42%,#06131f 85%)}.service-screen.active{display:block}.service-wrap{max-width:1100px;margin:0 auto}.service-hero{display:flex;align-items:center;gap:13px;padding:17px 18px;border:1px solid #2b5874;border-radius:16px;background:linear-gradient(135deg,#123b53,#0b2030);margin-bottom:15px}.service-hero .module-icon{margin:0;flex:0 0 46px}.service-hero h2{margin:0;font-size:19px}.service-hero p{margin:5px 0 0;color:#a8c1d1;font-size:10px;letter-spacing:1px}.service-counts{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:9px;margin-bottom:14px}.service-count{padding:12px;border:1px solid #294b63;border-radius:12px;background:#0d2435}.service-count b{display:block;font-size:22px;color:#73d8ff}.service-count span{font-size:9px;color:#a8c1d1;font-weight:800;letter-spacing:.8px}.service-card{padding:15px;border:1px solid #294b63;border-radius:14px;background:linear-gradient(145deg,#10283a,#091724);margin-bottom:13px}.service-filters{display:grid;grid-template-columns:1.3fr 1fr 1fr 1fr 1fr;gap:8px}.service-card label{display:block;color:#a8c7d9;font-size:9px;font-weight:850;letter-spacing:.7px;margin:4px 0 6px}.service-card input,.service-card select,.service-card textarea{width:100%;min-width:0;box-sizing:border-box;border:1px solid #31566d;border-radius:9px;background:#071521;color:#f2f8fc;padding:10px;font:inherit;font-size:12px}.service-order{border:1px solid #2a5068;border-radius:12px;background:#0a1d2b;padding:13px;margin-top:10px}.service-order-head{display:flex;justify-content:space-between;align-items:flex-start;gap:10px}.service-order strong{color:#72d7ff;font-size:13px}.service-order small{display:block;color:#9bb5c6;font-size:10px;line-height:1.5;margin-top:4px}.service-status{display:inline-block;padding:5px 8px;border-radius:20px;border:1px solid #39728e;background:#102f43;color:#bdeeff;font-size:9px;font-weight:900;white-space:nowrap}.service-order p{font-size:12px;line-height:1.55;color:#d9e8f1;white-space:pre-wrap;overflow-wrap:anywhere}.service-order-actions{display:flex;gap:7px;flex-wrap:wrap}.service-order-actions button{border:1px solid #34718d;border-radius:8px;background:#12334a;color:#e5f7ff;padding:8px 10px;font-size:9px;font-weight:850}.service-order-actions button.primary{background:#087cae;border-color:#42bce0}.service-empty{padding:20px;text-align:center;color:#9bb5c6;font-size:12px;border:1px dashed #31566d;border-radius:10px}.service-feedback{font-size:11px;color:#79d7ff;margin-top:8px;min-height:16px}@media(max-width:700px){.service-filters{grid-template-columns:1fr 1fr}.service-counts{grid-template-columns:repeat(2,minmax(0,1fr))}.service-order-head{display:block}.service-status{margin-top:7px}}
 </style>
 
@@ -852,8 +852,32 @@ hr,.os-section-title,.folgas-section-title,.gestao-card h3{border-color:#666!imp
 *::-webkit-scrollbar-thumb{background:#777!important}*::-webkit-scrollbar-track{background:#090909!important}
 ::selection{background:#fff!important;color:#000!important}
 </style>
+<style id="mk-startup-screen-style">
+#mkStartup{position:fixed;inset:0;z-index:2147483647;display:flex;align-items:center;justify-content:center;padding:28px 22px;background:radial-gradient(ellipse at 50% 42%,#202020 0%,#0b0b0b 42%,#020202 100%);color:#fff;overflow:hidden;font-family:Orbitron,system-ui,sans-serif;opacity:1;visibility:visible;transition:opacity .55s ease,visibility .55s ease}
+#mkStartup:before{content:"";position:absolute;inset:-30%;background:linear-gradient(transparent 49.8%,#ffffff0b 50%,transparent 50.2%),linear-gradient(90deg,transparent 49.8%,#ffffff0b 50%,transparent 50.2%);background-size:42px 42px;transform:perspective(420px) rotateX(58deg) scale(1.6);transform-origin:center 65%;mask-image:radial-gradient(ellipse,#000 10%,transparent 70%);animation:mkStartupGrid 9s linear infinite}
+#mkStartup.hide{opacity:0;visibility:hidden;pointer-events:none}
+.mk-startup-content{position:relative;z-index:1;width:min(100%,360px);display:flex;flex-direction:column;align-items:center;text-align:center}
+.mk-startup-logo{width:104px;height:104px;display:grid;place-items:center;margin-bottom:27px;border:1px solid #ffffffb5;background:linear-gradient(145deg,#252525,#080808);clip-path:polygon(20% 0,100% 0,100% 80%,80% 100%,0 100%,0 20%);box-shadow:0 0 22px #ffffff20,inset 0 0 24px #ffffff12;position:relative;animation:mkStartupPulse 2s ease-in-out infinite}
+.mk-startup-logo span{font-size:36px;font-weight:900;letter-spacing:-3px;text-shadow:0 0 16px #fff8}
+.mk-startup-title{font-size:clamp(19px,5vw,25px);font-weight:900;letter-spacing:2px;color:#fff}
+.mk-startup-sub{margin-top:8px;font-size:10px;letter-spacing:3px;color:#aaa}
+.mk-startup-line{height:4px;width:100%;margin-top:34px;background:#333;border:1px solid #555;overflow:hidden}
+.mk-startup-line span{display:block;width:8%;height:100%;background:linear-gradient(90deg,#777,#fff);box-shadow:0 0 12px #fff;animation:mkStartupLoad 2.2s ease-out forwards}
+.mk-startup-status{width:100%;display:flex;justify-content:space-between;gap:12px;margin-top:12px;font-size:10px;letter-spacing:1px;color:#aaa}
+@keyframes mkStartupLoad{to{width:100%}}@keyframes mkStartupPulse{50%{box-shadow:0 0 35px #fff3,inset 0 0 30px #ffffff22;transform:scale(1.035)}}@keyframes mkStartupGrid{to{background-position:0 42px}}
+@media(prefers-reduced-motion:reduce){#mkStartup:before,.mk-startup-logo,.mk-startup-line span{animation:none!important}.mk-startup-line span{width:100%}}
+</style>
 </head>
 <body>
+<div id="mkStartup" role="status" aria-label="Carregando MK PRO TÉCNICO">
+ <div class="mk-startup-content">
+  <div class="mk-startup-logo"><span>MK</span></div>
+  <div class="mk-startup-title">MK PRO TÉCNICO</div>
+  <div class="mk-startup-sub">SISTEMA DE GESTÃO TÉCNICA</div>
+  <div class="mk-startup-line"><span></span></div>
+  <div class="mk-startup-status"><span id="mkStartupMessage">INICIALIZANDO SISTEMA</span><span id="mkStartupPercent">08%</span></div>
+ </div>
+</div>
 <div class="app-shell">
 <header class="topbar">
  <div class="identity">
@@ -1078,7 +1102,7 @@ hr,.os-section-title,.folgas-section-title,.gestao-card h3{border-color:#666!imp
   </div>
   <div class="ai-auto-status" id="aiAutoStatus">Conectando automaticamente ao assistente MK IA...</div>
   <div class="ai-chat" id="aiChat" aria-live="polite">
-   <div class="ai-msg bot">Olá! Sou o assistente técnico do MK PRO TÉCNICO. Posso ajudar com diagnóstico técnico de automação, elétrica, sensores, Solinfitec, rádio, câmeras, rastreadores, chicotes e sistemas de máquinas.\n\nDescreva o equipamento, os sintomas e o que já foi testado para começarmos o diagnóstico.</div>
+   <div class="ai-msg bot">Olá! Sou o assistente técnico do MK PRO TÉCNICO. Posso ajudar com diagnóstico técnico de automação, elétrica, sensores, Solinfitec, rádio, câmeras, rastreadores, chicotes e sistemas de máquinas. Descreva o equipamento, os sintomas e o que já foi testado para começarmos o diagnóstico.</div>
   </div>
   <div class="ai-note">A IA é uma ferramenta de apoio. Confirme procedimentos, diagramas e normas aplicáveis. Nunca execute testes energizados sem qualificação, autorização e proteção adequadas.</div>
   <div class="ai-photo-preview" id="aiPhotoPreview"><img id="aiPhotoThumb" alt="Prévia da foto selecionada"><span id="aiPhotoName">Imagem selecionada</span><button class="ai-photo-remove" type="button" onclick="clearAIPhoto()">Remover</button></div>
@@ -2683,6 +2707,35 @@ function mkInstallerInit(){
  const f=document.getElementById("installerFrame");
  if(f&&!f.dataset.ready){f.srcdoc=applyMonoFrame(decodeHTML(MK_INSTALLER_DATA));f.dataset.ready="1";}
 }
+</script>
+<script id="mk-startup-screen-script">
+(function(){
+ const screen=document.getElementById('mkStartup');
+ if(!screen)return;
+ let finished=false;
+ const msg=document.getElementById('mkStartupMessage');
+ const pct=document.getElementById('mkStartupPercent');
+ const steps=[['CARREGANDO MÓDULOS','42%'],['PREPARANDO AMBIENTE','76%'],['SISTEMA PRONTO','100%']];
+ let n=0;
+ const cycle=setInterval(function(){
+  if(finished){clearInterval(cycle);return;}
+  n=Math.min(n+1,steps.length);
+  if(msg)msg.textContent=steps[n-1][0];
+  if(pct)pct.textContent=steps[n-1][1];
+  if(n===steps.length)clearInterval(cycle);
+ },550);
+ function closeStartup(){
+  if(finished)return;
+  finished=true;clearInterval(cycle);
+  if(msg)msg.textContent='SISTEMA PRONTO';
+  if(pct)pct.textContent='100%';
+  setTimeout(function(){screen.classList.add('hide');setTimeout(function(){if(screen.parentNode)screen.parentNode.removeChild(screen);},600);},250);
+ }
+ // Não depende do evento window.load: recursos externos lentos não prendem a tela.
+ setTimeout(closeStartup,2800);
+ // Fallback adicional para WebViews Android com temporizadores atrasados.
+ window.addEventListener('pageshow',function(){setTimeout(closeStartup,2800);},{once:true});
+})();
 </script>
 </body>
 </html>
